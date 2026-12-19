@@ -19,7 +19,7 @@ ports = port_scanner.get_open_ports("137.74.187.104", [440, 450], True)
 print(ports, "\n")
 
 # Verbose called with host name -- multiple ports returned
-ports = port_scanner.get_open_ports("scanme.nmap.org", [20, 80], True)
+ports = port_scanner.get_open_ports("github.com", [20, 80], True)
 print(ports, "\n")
 
 # Run unit tests automatically

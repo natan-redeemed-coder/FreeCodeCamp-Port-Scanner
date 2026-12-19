@@ -4,7 +4,7 @@ import port_scanner
 print("***Tests***")
 class UnitTests(unittest.TestCase):
     def test_port_scanner_ip(self):
-        ports = port_scanner.get_open_ports("209.216.230.240", [440, 445], False)
+        ports = port_scanner.get_open_ports("104.26.10.78", [440, 445], False)
         actual = ports
         expected = [443]
         self.assertEqual(actual, expected, 'Expected scanning ports of IP address to return [443].')
@@ -16,7 +16,7 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(actual, expected, 'Expected scanning ports of URL address to return [80].')
   
     def test_port_scanner_url_multiple_ports(self):
-        ports = port_scanner.get_open_ports("scanme.nmap.org", [20, 80], False)
+        ports = port_scanner.get_open_ports("github.com", [20, 80], False)
         actual = ports
         expected = [22, 80]
         self.assertEqual(actual, expected, 'Expected scanning ports of URL address to return [22, 80].')
@@ -34,10 +34,11 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(actual, expected, "Expected 'Open ports for hackthissite.org (137.74.187.104)\nPORT     SERVICE\n443      https'")
 
     def test_port_scanner_verbose_hostname_multiple_ports(self):
-        str = port_scanner.get_open_ports("scanme.nmap.org", [20, 80], True)
+        str = port_scanner.get_open_ports("github.com", [20, 80], True)
         actual = str
-        expected = "Open ports for scanme.nmap.org (45.33.32.156)\nPORT     SERVICE\n22       ssh\n80       http"
-        self.assertEqual(actual, expected, "Expected 'Open ports for scanme.nmap.org (45.33.32.156)\nPORT     SERVICE\n22       ssh\n80       http'")
+        expected0 = "Open ports for github.com (140.82.114.3)\nPORT     SERVICE\n22       ssh\n80       http"
+        expected1 = "Open ports for github.com (140.82.114.4)\nPORT     SERVICE\n22       ssh\n80       http"
+        self.assertTrue(actual in [expected0, expected1], "Expected 'Open ports for github.com (140.82.114.3)\nPORT     SERVICE\n22       ssh\n80       http' or 'Open ports for github.com (140.82.114.4)\nPORT     SERVICE\n22       ssh\n80       http'")
 
     def test_port_scanner_invalid_hostname(self):
         err = port_scanner.get_open_ports("scanme.nmap", [22, 42], False)
